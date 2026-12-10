@@ -1,0 +1,6 @@
+# Notes
+- **What broke:** `normalize_city` checked `CITY_ALIASES` before lowercasing (`"Bangalore"` missed `"bangalore"`). `min_years` picked `nums[-1]` instead of `min(...)`, dropping `"0-2 yrs"` and `"1-3 years"` posts. `dedupe` used case-sensitive raw `(company, title, city)` and did not strip URL tracking parameters (`?utm_source=feed`).
+- **What changed:** Fixed the three functions in `jobfeed/feed.py` (keeping all test files in `tests/test_feed.py` untouched) and added `search(jobs, city=None, role_contains=None, fresher_only=True)` sorted newest first by `posted_on`.
+- **Backend & config:** Built a FastAPI app (`main.py`) exposing `GET /jobs?city=...&q=...` with a thread-safe `os.path.getmtime` cache, `.env`-based configuration (`jobfeed/config.py`), and `tests/test_api.py` (8 passing tests total).
+- **Frontend:** Built a mobile-first page in `frontend/` (`index.html`, `styles.css`, `app.js`) with a dynamic city filter, keyword search, and a Vercel `/api/jobs` proxy (`frontend/api/jobs.js`).
+- **What we threw away / limits:** Dropped the planned Oracle Cloud VM setup for a fast dual-Vercel deployment to meet the deadline; because Vercel runs stateless serverless functions, `os.path.getmtime` caching only persists across warm invocations rather than indefinitely in memory.
