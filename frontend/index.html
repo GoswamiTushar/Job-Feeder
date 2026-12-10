@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Mobile-first fresher job feed with city filtering and instant role search.">
+  <title>Fresher Job Feed | Entry-Level Roles</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to job feed</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand">
+        <h1>Fresher Job Feed</h1>
+        <p class="subtitle">Entry-level &amp; internship roles (0–1 years), newest first.</p>
+      </div>
+      <p id="feed-badge" class="status-pill">Loading…</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell main-content" tabindex="-1">
+    <search>
+      <form id="filter-form" class="filter-form" action="/api/jobs" method="GET">
+        <div class="field field-search">
+          <label for="q">Role or keyword</label>
+          <input
+            type="search"
+            id="q"
+            name="q"
+            placeholder="e.g. analyst, developer, intern"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+        </div>
+
+        <div class="field field-city">
+          <label for="city">City</label>
+          <select id="city" name="city">
+            <option value="">All cities</option>
+          </select>
+        </div>
+
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary" hidden>Reset</button>
+        </div>
+      </form>
+    </search>
+
+    <div class="results-bar">
+      <p id="status-text" role="status" aria-live="polite">Loading fresher roles…</p>
+    </div>
+
+    <section id="error-banner" class="state-card error-card" role="alert" hidden>
+      <h2>Could not load jobs</h2>
+      <p id="error-message">Unable to reach the job feed service.</p>
+      <button type="button" id="retry-btn" class="btn btn-secondary">Try again</button>
+    </section>
+
+    <ul id="jobs-list" class="jobs-grid" role="list" aria-busy="true"></ul>
+
+    <section id="empty-state" class="state-card empty-card" hidden>
+      <h2>No matching fresher roles</h2>
+      <p>Try clearing the city filter or searching with a broader role keyword.</p>
+      <button type="button" id="empty-reset-btn" class="btn btn-primary">Show all fresher jobs</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <p>Live fresher feed powered by FastAPI &amp; Vercel.</p>
+    </div>
+  </footer>
+</body>
+</html>
